@@ -1,0 +1,17 @@
+{
+  "name": "IT Support Midi — Playbook & SQL Vault",
+  "short_name": "IT Support Midi",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b0d12",
+  "theme_color": "#6366f1",
+  "description": "Playbook IT Store Support & SQL Vault untuk operasional toko retail.",
+  "icons": [
+    {
+      "src": "logo-alfamidi.png",
+      "sizes": "667x667",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

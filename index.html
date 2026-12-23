@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>IT Support Midi — Playbook & SQL Vault</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0B0D12" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="IT Support Midi" />
+  <link rel="icon" type="image/png" href="logo-alfamidi.png" />
+  <link rel="apple-touch-icon" href="logo-alfamidi.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=23" />
+</head>
+<body>
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- ================= AUTH VIEW ================= -->
+  <section id="auth-view" class="auth-view">
+    <div class="auth-bg-grid"></div>
+    <div class="auth-glow"></div>
+
+    <div class="auth-topbar">
+      <button id="auth-theme-toggle" class="icon-btn" title="Ganti Tema (Dark/Light)" aria-label="Ganti Tema">
+        <svg class="theme-icon-dark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="theme-icon-light" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg>
+      </button>
+    </div>
+
+    <div class="auth-card glass-panel" id="auth-card">
+      <div class="auth-header">
+        <div class="brand-shield">
+          <img src="logo-alfamidi.png" alt="Logo Alfamidi" class="brand-logo-img" />
+        </div>
+        <h1 class="auth-title">IT Support Midi</h1>
+        <p class="auth-subtitle">Playbook &amp; SQL Vault • Authorized IT Personnel</p>
+      </div>
+
+      <!-- Form: Sign In (Employed & PIN Only) -->
+      <form id="form-signin" class="auth-form active">
+        <div class="form-group">
+          <label for="signin-email">Employed</label>
+          <input type="text" id="signin-email" inputmode="numeric" placeholder="Masukkan ID Employed" required autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label for="signin-password">PIN</label>
+          <div class="input-password-wrap">
+            <input type="password" id="signin-password" inputmode="numeric" placeholder="••••••" required autocomplete="current-password" />
+            <button type="button" class="toggle-pw-btn" data-target="signin-password" aria-label="Lihat PIN">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="form-row-between">
+          <label class="checkbox-label">
+            <input type="checkbox" id="signin-remember" checked />
+            <span>Keep me signed in</span>
+          </label>
+        </div>
+        <button type="submit" class="btn-primary btn-full">Sign In</button>
+      </form>
+
+      <div class="auth-footer">
+        <span>Protected by IT Security Policy</span>
+        <span id="auth-mode-badge" class="auth-mode-badge">Mode Lokal • SHA-256</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MAIN APP VIEW ================= -->
+  <div id="app-view" class="app-view hidden">
+    <!-- Mobile Sidebar Overlay -->
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-shield sm">
+          <img src="logo-alfamidi.png" alt="Logo Alfamidi" class="brand-logo-img" />
+        </div>
+        <div>
+          <div class="brand-name">IT Support Midi</div>
+          <div class="brand-tag">Command Center</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-page="dashboard">
+          <svg class="nav-svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-page="sql">
+          <svg class="nav-svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+          <span>SQL Vault</span>
+        </button>
+        <button class="nav-item" data-page="hardware">
+          <svg class="nav-svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+          <span>Hardware Support</span>
+        </button>
+        <button class="nav-item" data-page="sop">
+          <svg class="nav-svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect width="6" height="4" x="9" y="3" rx="1"/><path d="m9 14 2 2 4-4"/></svg>
+          <span>SOP &amp; Checklist</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-pill">
+          <div class="user-robot-badge" id="user-avatar" title="IT Support Bot" aria-hidden="true">
+            <svg class="robot-svg" width="32" height="32" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g class="robot-head-group">
+                <g class="robot-antenna">
+                  <line x1="20" y1="6.8" x2="20" y2="11.5" stroke="#a5b4fc" stroke-width="2" stroke-linecap="round"/>
+                  <circle class="robot-antenna-tip" cx="20" cy="5.5" r="2.4" fill="#38bdf8"/>
+                </g>
+                <rect x="4.8" y="18" width="3.8" height="8" rx="1.9" fill="#818cf8"/>
+                <rect x="31.4" y="18" width="3.8" height="8" rx="1.9" fill="#818cf8"/>
+                <rect x="8" y="11" width="24" height="21" rx="7.5" fill="#f1f5f9"/>
+                <rect x="11.5" y="15.2" width="17" height="10.8" rx="4.2" fill="#0f172a"/>
+                <g class="robot-eyes-normal">
+                  <rect class="robot-eye" x="14.2" y="18.1" width="4" height="5" rx="2" fill="#38bdf8"/>
+                  <rect class="robot-eye" x="21.8" y="18.1" width="4" height="5" rx="2" fill="#38bdf8"/>
+                  <circle cx="15.5" cy="19.4" r="0.8" fill="#e0f2fe"/>
+                  <circle cx="23.1" cy="19.4" r="0.8" fill="#e0f2fe"/>
+                </g>
+                <g class="robot-eyes-happy">
+                  <path d="M13.8 21.4 Q16.2 18.2 18.6 21.4" stroke="#22d3ee" stroke-width="2.1" stroke-linecap="round" fill="none"/>
+                  <path d="M21.4 21.4 Q23.8 18.2 26.2 21.4" stroke="#22d3ee" stroke-width="2.1" stroke-linecap="round" fill="none"/>
+                </g>
+                <path class="robot-smile" d="M17 28.4 Q20 30.3 23 28.4" stroke="#818cf8" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+              </g>
+            </svg>
+          </div>
+          <div class="user-meta">
+            <div class="user-name" id="user-display-name">IT Support</div>
+            <div class="user-role">Store Support</div>
+          </div>
+        </div>
+        <div class="sidebar-mobile-io">
+          <button type="button" id="btn-mobile-import" class="btn-secondary btn-sm btn-with-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            <span>Import</span>
+          </button>
+          <button type="button" id="btn-mobile-export" class="btn-secondary btn-sm btn-with-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+            <span>Export</span>
+          </button>
+        </div>
+        <button type="button" id="btn-setup-mfa" class="btn-mfa" title="Atur Google / Microsoft Authenticator (2FA)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          <span>Authenticator 2FA</span>
+          <span id="mfa-status-dot" class="mfa-dot"></span>
+        </button>
+        <button id="btn-logout" class="btn-logout" title="Keluar dari akun">
+          <svg class="logout-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+          <span>Sign Out</span>
+          <span class="logout-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrap">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="btn-mobile-menu" class="icon-btn mobile-only" aria-label="Menu">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+          </button>
+          <button id="btn-open-search" class="search-trigger" aria-label="Cari catatan">
+            <span class="search-trigger-label">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <span class="search-text-desktop">Cari error, query SQL, tag, atau perangkat...</span>
+              <span class="search-text-mobile">Cari...</span>
+            </span>
+            <kbd>Ctrl+K</kbd>
+          </button>
+        </div>
+        <div class="topbar-actions">
+          <button id="btn-add-item" class="btn-primary btn-sm">
+            <span class="add-label-desktop">+ Tambah Catatan</span>
+            <span class="add-label-mobile">+ Catat</span>
+          </button>
+          <button id="btn-import-json" class="btn-secondary btn-sm btn-with-icon" title="Import JSON">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            <span>Import</span>
+          </button>
+          <input type="file" id="import-file-input" accept=".json" hidden />
+          <button id="btn-export-json" class="btn-secondary btn-sm btn-with-icon" title="Export Backup JSON">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+            <span>Export</span>
+          </button>
+          <button id="app-motion-toggle" class="icon-btn" title="Mode Fokus: Matikan/Nyalakan Animasi Robot" aria-label="Animasi Robot">
+            <svg class="motion-icon-on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="12" x="3" y="8" rx="2"/><path d="M12 2v6"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/></svg>
+            <svg class="motion-icon-off hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="12" x="3" y="8" rx="2"/><path d="M12 2v6"/><line x1="3" y1="3" x2="21" y2="21"/></svg>
+          </button>
+          <button id="app-sfx-toggle" class="icon-btn" title="Matikan/Nyalakan Sound Efek Robot" aria-label="Sound Efek">
+            <svg class="sfx-icon-on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <svg class="sfx-icon-off hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg>
+          </button>
+          <button id="app-theme-toggle" class="icon-btn" title="Ganti Tema" aria-label="Ganti Tema">
+            <svg class="theme-icon-dark" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="theme-icon-light" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Dynamic Page Content -->
+      <main id="main-content" class="main-content">
+        <!-- Rendered by app.js -->
+      </main>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: ADD / EDIT ITEM ================= -->
+  <div id="modal-add" class="modal-backdrop hidden">
+    <div class="modal-panel glass-panel">
+      <div class="modal-header">
+        <h2 id="modal-add-title">+ Tambah Catatan / Query Manual</h2>
+        <button class="icon-btn modal-close" data-close="modal-add" aria-label="Tutup">✕</button>
+      </div>
+      <form id="form-add-item" class="modal-body">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="add-type">Tipe Catatan</label>
+            <select id="add-type" required>
+              <option value="sql">SQL Query</option>
+              <option value="hardware">Hardware Support</option>
+              <option value="sop">SOP &amp; Checklist</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="add-category">Kategori</label>
+            <input type="text" id="add-category" placeholder="Misal: Penjualan / Printer / CCTV" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="add-title">Judul Masalah / Query</label>
+          <input type="text" id="add-title" placeholder="Misal: Hapus Double Struk Penjualan" required />
+        </div>
+
+        <div class="form-row-2" id="add-sql-options">
+          <div class="form-group">
+            <label for="add-risk">Tingkat Risiko SQL</label>
+            <select id="add-risk">
+              <option value="safe">AMAN (SELECT / Read-Only)</option>
+              <option value="danger">DANGER - USE WHERE (UPDATE / DELETE)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="add-tags">Tag (pisahkan koma)</label>
+            <input type="text" id="add-tags" placeholder="#penjualan, #struk, #urgent" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="add-desc">Deskripsi / Gejala Singkat</label>
+          <input type="text" id="add-desc" placeholder="Kapan query atau langkah ini digunakan..." required />
+        </div>
+
+        <div class="form-group">
+          <label for="add-content" id="add-content-label">Syntak SQL (Gunakan <code>{{nama_param}}</code> untuk input dinamis)</label>
+          <textarea id="add-content" rows="5" placeholder="DELETE FROM tb_penjualan WHERE no_struk = '{{no_struk}}' AND tgl = '{{tanggal}}';" required></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-ghost modal-close" data-close="modal-add">Batal</button>
+          <button type="submit" id="btn-add-submit" class="btn-primary">Simpan ke Playbook</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: COMMAND PALETTE (CTRL+K) ================= -->
+  <div id="modal-search" class="modal-backdrop hidden">
+    <div class="modal-panel command-palette glass-panel">
+      <div class="cp-input-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-muted);flex-shrink:0;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="cp-input" placeholder="Ketik kata kunci (contoh: struk, epson, #urgent, DELETE)..." autocomplete="off" />
+        <kbd>ESC</kbd>
+      </div>
+      <div id="cp-results" class="cp-results"></div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: CONFIRM IMPORT ================= -->
+  <div id="modal-import" class="modal-backdrop hidden">
+    <div class="modal-panel modal-sm glass-panel">
+      <div class="modal-header">
+        <h2>Import Backup JSON</h2>
+        <button class="icon-btn modal-close" data-close="modal-import" aria-label="Tutup">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="import-confirm-text">Ditemukan catatan baru. Pilih cara import:</p>
+      </div>
+      <div class="modal-footer modal-footer-wrap">
+        <button type="button" class="btn-ghost modal-close" data-close="modal-import">Batal</button>
+        <button type="button" id="btn-import-replace" class="btn-danger">Ganti Semua</button>
+        <button type="button" id="btn-import-merge" class="btn-primary">Gabung (Aman)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: AUTHENTICATOR 2FA (TOTP) ================= -->
+  <div id="modal-mfa" class="modal-backdrop hidden">
+    <div class="modal-panel modal-sm glass-panel">
+      <div class="modal-header">
+        <h2>Google / Microsoft Authenticator</h2>
+        <button class="icon-btn modal-close" data-close="modal-mfa" aria-label="Tutup">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="mfa-enroll-view" class="hidden">
+          <p class="card-desc">Scan QR Code ini di aplikasi <strong>Google Authenticator</strong> atau <strong>Microsoft Authenticator</strong>, lalu masukkan 6 digit kodenya.</p>
+          <div class="mfa-qr-wrap">
+            <img id="mfa-qr-img" alt="QR Code Authenticator" />
+          </div>
+          <div class="mfa-secret-row">
+            <code id="mfa-secret-text">----</code>
+            <button type="button" id="btn-copy-mfa-secret" class="btn-secondary btn-sm">Salin Kode</button>
+          </div>
+          <form id="form-mfa-verify" class="mfa-verify-form">
+            <div class="form-group">
+              <label for="mfa-verify-code">Kode 6 Digit dari Aplikasi</label>
+              <input type="text" id="mfa-verify-code" inputmode="numeric" maxlength="6" placeholder="123456" required />
+            </div>
+            <button type="submit" class="btn-primary btn-full">Aktifkan Authenticator</button>
+          </form>
+        </div>
+
+        <div id="mfa-active-view" class="hidden">
+          <div class="mfa-active-box">
+            <span class="badge badge-safe">2FA AKTIF</span>
+            <p class="card-desc">Setiap login akan meminta 6 digit kode dari aplikasi Authenticator Anda.</p>
+          </div>
+          <button type="button" id="btn-disable-mfa" class="btn-danger btn-full" style="margin-top: 12px;">Nonaktifkan Authenticator</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: CONFIRM DELETE ================= -->
+  <div id="modal-confirm" class="modal-backdrop hidden">
+    <div class="modal-panel modal-sm glass-panel">
+      <div class="modal-header">
+        <h2>Hapus Catatan?</h2>
+        <button class="icon-btn modal-close" data-close="modal-confirm">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-text">Catatan ini akan dihapus permanen dari penyimpanan lokal.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-ghost modal-close" data-close="modal-confirm">Batal</button>
+        <button type="button" id="btn-confirm-delete" class="btn-danger">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MINI IT PATROL BOT LAYER ================= -->
+  <div id="patrol-stage" class="patrol-stage" aria-hidden="true">
+    <!-- Tiny Digital Virus -->
+    <div id="patrol-virus" class="patrol-actor patrol-virus">
+      <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+        <g class="virus-legs">
+          <path d="M9 12 L4 9 M8 16 L3 16 M9 20 L4 23 M23 12 L28 9 M24 16 L29 16 M23 20 L28 23" stroke="#f87171" stroke-width="2" stroke-linecap="round"/>
+          <path d="M12 8 L10 4 M20 8 L22 4" stroke="#f87171" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <circle cx="16" cy="16" r="8" fill="#ef4444"/>
+        <circle cx="16" cy="16" r="8" stroke="#fecaca" stroke-width="1" stroke-opacity="0.6"/>
+        <circle cx="13" cy="15" r="1.6" fill="#fff"/>
+        <circle cx="19" cy="15" r="1.6" fill="#fff"/>
+        <path d="M12.5 19.5 Q16 17.5 19.5 19.5" stroke="#450a0a" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+      </svg>
+    </div>
+
+    <!-- Zap / Spark Burst -->
+    <div id="patrol-spark" class="patrol-spark">
+      <svg width="46" height="46" viewBox="0 0 46 46" fill="none">
+        <circle class="spark-ring" cx="23" cy="23" r="10" stroke="#38bdf8" stroke-width="2.5"/>
+        <path class="spark-rays" d="M23 3 V10 M23 36 V43 M3 23 H10 M36 23 H43 M9 9 L14 14 M32 32 L37 37 M37 9 L32 14 M14 32 L9 37" stroke="#22d3ee" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <!-- Flying Mini IT Patrol Bot -->
+    <div id="patrol-bot" class="patrol-actor patrol-bot" title="Hai! Klik aku">
+      <div id="patrol-chip" class="patrol-chip"></div>
+      <div class="patrol-scan-beam"></div>
+      <svg class="patrol-bot-svg" width="46" height="52" viewBox="0 0 44 50" fill="none">
+        <!-- Thruster Flame -->
+        <g class="bot-thruster">
+          <path d="M18 35 L22 46 L26 35 Z" fill="#38bdf8" opacity="0.9"/>
+          <path d="M19.8 35 L22 42 L24.2 35 Z" fill="#e0f2fe"/>
+        </g>
+        <!-- Antenna -->
+        <line x1="22" y1="6.5" x2="22" y2="11.5" stroke="#a5b4fc" stroke-width="2" stroke-linecap="round"/>
+        <circle class="bot-antenna-orb" cx="22" cy="5.2" r="2.5" fill="#38bdf8"/>
+        <!-- Ears -->
+        <rect x="6" y="18.5" width="4" height="8.5" rx="2" fill="#818cf8"/>
+        <rect x="34" y="18.5" width="4" height="8.5" rx="2" fill="#818cf8"/>
+        <!-- Head -->
+        <rect x="9.5" y="11" width="25" height="22" rx="8" fill="#f1f5f9"/>
+        <rect x="13" y="15.5" width="18" height="11" rx="4.5" fill="#0f172a"/>
+        <!-- Mini Jetpack Body Rim -->
+        <rect x="16" y="32" width="12" height="4" rx="2" fill="#6366f1"/>
+        <!-- Normal Eyes -->
+        <g class="pbot-eyes-normal">
+          <rect class="pbot-eye" x="15.8" y="18.4" width="4.1" height="5.2" rx="2" fill="#38bdf8"/>
+          <rect class="pbot-eye" x="24.1" y="18.4" width="4.1" height="5.2" rx="2" fill="#38bdf8"/>
+          <circle cx="17.2" cy="19.8" r="0.9" fill="#e0f2fe"/>
+          <circle cx="25.5" cy="19.8" r="0.9" fill="#e0f2fe"/>
+        </g>
+        <!-- Happy Eyes -->
+        <g class="pbot-eyes-happy">
+          <path d="M15.2 22 Q17.8 18.4 20.4 22" stroke="#22d3ee" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+          <path d="M23.6 22 Q26.2 18.4 28.8 22" stroke="#22d3ee" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+        </g>
+        <!-- Chase / Alert Eyes -->
+        <g class="pbot-eyes-alert">
+          <path d="M15.5 19.2 L20.2 20.8 L15.5 22.4" stroke="#f87171" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M28.5 19.2 L23.8 20.8 L28.5 22.4" stroke="#f87171" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </g>
+        <!-- Smile -->
+        <path class="pbot-smile" d="M19 29 Q22 31 25 29" stroke="#818cf8" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ================= FULL-BODY RUNAWAY ROBOT LAYER ================= -->
+  <div id="runaway-stage" class="runaway-stage" aria-hidden="true">
+    <div id="runaway-dust" class="runaway-dust"></div>
+    <div id="runaway-bot" class="runaway-bot" title="Tangkap aku!">
+      <div id="runaway-bubble" class="runaway-bubble"></div>
+      <div id="runaway-alert" class="runaway-alert">!</div>
+      <svg class="runaway-svg" width="58" height="74" viewBox="0 0 60 76" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse class="rb-shadow" cx="30" cy="72" rx="14" ry="3.2" fill="rgba(15,23,42,0.45)"/>
+        <g class="rb-body-rig">
+          <!-- Back/Left Leg -->
+          <g class="rb-leg rb-leg-l">
+            <rect x="21" y="51" width="7" height="15" rx="3.5" fill="#94a3b8"/>
+            <rect x="19" y="63" width="11" height="5.5" rx="2.8" fill="#6366f1"/>
+          </g>
+          <!-- Right Leg -->
+          <g class="rb-leg rb-leg-r">
+            <rect x="32" y="51" width="7" height="15" rx="3.5" fill="#cbd5e1"/>
+            <rect x="30" y="63" width="11" height="5.5" rx="2.8" fill="#6366f1"/>
+          </g>
+          <!-- Left Arm -->
+          <g class="rb-arm rb-arm-l">
+            <rect x="10" y="37" width="6.5" height="15" rx="3.2" fill="#cbd5e1"/>
+            <circle cx="13.2" cy="52" r="3.4" fill="#818cf8"/>
+          </g>
+          <!-- Right Arm -->
+          <g class="rb-arm rb-arm-r">
+            <rect x="43.5" y="37" width="6.5" height="15" rx="3.2" fill="#cbd5e1"/>
+            <circle cx="46.8" cy="52" r="3.4" fill="#818cf8"/>
+          </g>
+          <!-- Torso -->
+          <rect x="17" y="34" width="26" height="20" rx="8" fill="#f1f5f9"/>
+          <rect x="21" y="38.5" width="18" height="11" rx="4" fill="#1e293b"/>
+          <circle class="rb-core" cx="30" cy="44" r="3.4" fill="#38bdf8"/>
+          <circle cx="30" cy="44" r="1.4" fill="#e0f2fe"/>
+          <!-- Mini jetpack nozzle sparks (active when dashing) -->
+          <g class="rb-jet">
+            <path d="M22 54 L25 65 L28 54 Z" fill="#38bdf8" opacity="0.85"/>
+            <path d="M32 54 L35 65 L38 54 Z" fill="#38bdf8" opacity="0.85"/>
+          </g>
+          <!-- Neck -->
+          <rect x="26" y="30" width="8" height="5" rx="2" fill="#818cf8"/>
+          <!-- Head (Matches Sidebar Cute IT Robot) -->
+          <g class="rb-head">
+            <g class="rb-antenna">
+              <line x1="30" y1="7" x2="30" y2="12" stroke="#a5b4fc" stroke-width="2.2" stroke-linecap="round"/>
+              <circle class="rb-antenna-tip" cx="30" cy="5.5" r="2.8" fill="#38bdf8"/>
+            </g>
+            <rect x="12.5" y="18.5" width="4.2" height="8.5" rx="2.1" fill="#818cf8"/>
+            <rect x="43.3" y="18.5" width="4.2" height="8.5" rx="2.1" fill="#818cf8"/>
+            <rect x="16" y="11" width="28" height="22" rx="8" fill="#f1f5f9"/>
+            <rect x="19.8" y="15.4" width="20.4" height="11.6" rx="4.5" fill="#0f172a"/>
+            <!-- Normal/Sneaky Eyes -->
+            <g class="rb-eyes rb-eyes-normal">
+              <rect x="23" y="18.6" width="4.4" height="5.5" rx="2.2" fill="#38bdf8"/>
+              <rect x="32.6" y="18.6" width="4.4" height="5.5" rx="2.2" fill="#38bdf8"/>
+              <circle cx="24.5" cy="20" r="1" fill="#e0f2fe"/>
+              <circle cx="34.1" cy="20" r="1" fill="#e0f2fe"/>
+            </g>
+            <!-- Happy Run Eyes -->
+            <g class="rb-eyes rb-eyes-happy">
+              <path d="M22.2 22.4 Q25.2 18.2 28.2 22.4" stroke="#22d3ee" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+              <path d="M31.8 22.4 Q34.8 18.2 37.8 22.4" stroke="#22d3ee" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+            </g>
+            <!-- Caught / Panic Eyes -->
+            <g class="rb-eyes rb-eyes-panic">
+              <circle cx="25.2" cy="21.2" r="3.2" fill="#f87171"/>
+              <circle cx="25.2" cy="21.2" r="1.2" fill="#fff"/>
+              <circle cx="34.8" cy="21.2" r="3.2" fill="#f87171"/>
+              <circle cx="34.8" cy="21.2" r="1.2" fill="#fff"/>
+            </g>
+            <!-- Mouth -->
+            <path class="rb-mouth-smile" d="M26.5 29 Q30 31.3 33.5 29" stroke="#818cf8" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+            <ellipse class="rb-mouth-oops" cx="30" cy="29.6" rx="2.4" ry="1.8" fill="#f87171"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- GSAP (CDN with graceful fallback — Lenis dihapus agar scroll lebih ringan & snappy) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="auth-config.js?v=23"></script>
+  <script src="data.js?v=23"></script>
+  <script src="app.js?v=23"></script>
+</body>
+</html>
